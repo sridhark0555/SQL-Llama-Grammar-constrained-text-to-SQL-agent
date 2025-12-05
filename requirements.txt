@@ -1,0 +1,41 @@
+# Core ML and LLM libraries
+torch>=2.0.0
+transformers>=4.35.0
+peft>=0.7.0
+bitsandbytes>=0.41.0
+accelerate>=0.24.0
+datasets>=2.14.0
+trl>=0.7.0
+
+# LangChain and SQL Agent
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-experimental>=0.0.50
+
+# Grammar constraints
+outlines>=0.0.30
+
+# Database connectivity
+sqlalchemy>=2.0.0
+pymysql>=1.1.0
+psycopg2-binary>=2.9.0
+
+# AWS and deployment
+boto3>=1.28.0
+sagemaker>=2.190.0
+sagemaker-huggingface-inference-toolkit>=2.0.0
+
+# vLLM for inference
+vllm>=0.2.0
+
+# Utilities
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+numpy>=1.24.0
+pandas>=2.0.0
+pyyaml>=6.0
+
+# Evaluation
+spider-evaluation>=0.1.0
+

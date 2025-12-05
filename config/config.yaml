@@ -1,0 +1,57 @@
+# SQL-Llama Configuration
+
+model:
+  name: "meta-llama/Llama-3-8B"
+  path: "models/sql-llama-qlora"
+  max_length: 2048
+  temperature: 0.1
+  top_p: 0.95
+  max_new_tokens: 512
+
+training:
+  dataset: "spider"
+  dataset_path: "data/spider"
+  output_dir: "models/sql-llama-qlora"
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  learning_rate: 2e-4
+  lr_scheduler_type: "cosine"
+  warmup_steps: 100
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+
+qlora:
+  r: 64
+  alpha: 16
+  dropout: 0.1
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+neftune:
+  enabled: true
+  alpha: 5.0
+
+inference:
+  use_grammar_constraints: true
+  speculative_decoding: true
+  draft_model: "meta-llama/Llama-3-1B"
+  num_draft_tokens: 4
+
+database:
+  connection_pool_size: 5
+  query_timeout: 30
+
+sagemaker:
+  instance_type: "ml.g5.2xlarge"
+  num_gpus: 1
+  max_batch_size: 8
+  tensor_parallel_size: 1
+
+evaluation:
+  test_set: "data/spider/test.json"
+  database_dir: "data/spider/database"
+  metrics: ["exact_match", "execution_accuracy"]
+
